@@ -7,11 +7,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="intro">
+  <div class="intro-stage"><div class="intro-title">RSA Lab</div></div>
+  <div class="valance"></div>
+  <div class="curtain cl"></div><div class="curtain cr"></div>
+  <button class="btn" id="introBtn" onclick="openCurtains()">Open the curtains &#127917;</button>
+</div>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div class="wrap">
 <header>
   <h1>RSA Lab</h1>
-  <div class="sub">Every number on this page is computed by our own C++ code from Part B</div>
 </header>
 <nav id="tabs">
   <button data-t="keys" class="on">&#128273; Keys</button>
@@ -19,6 +24,7 @@
   <button data-t="dec">&#128275; Decrypt</button>
   <button data-t="brk">&#9889; Break a Key</button>
   <button data-t="walk">&#127916; Walkthrough</button>
+  <button data-t="abe">&#128140; Alice &amp; Bob</button>
 </nav>
 
 <section id="keys" class="on"><div class="card">
@@ -85,6 +91,7 @@
   </div>
   <div class="btns"><button class="btn" onclick="buildWalk()">Start walkthrough</button></div>
   <div id="walkArea" style="display:none">
+    <div class="stars" id="wstars"></div>
     <div class="dots" id="wdots"></div>
     <div class="stepbox" id="wstep"></div>
     <div class="btns">
@@ -95,7 +102,37 @@
   </div>
 </div></section>
 
+<section id="abe"><div class="card">
+  <h2>Alice, Bob &amp; Eve</h2>
+  <p class="hint">Alice sends a secret to Bob. Eve is spying on the wire. Watch what she can (and can't) see.</p>
+  <label>Alice's message</label>
+  <textarea id="amsg">Meet me at the canteen at five and bring samosas</textarea>
+  <div class="grid" style="margin-top:12px">
+    <div><label>Bob's key size</label>
+      <select id="asize">
+        <option value="tiny">Tiny key (Eve can crack it)</option>
+        <option value="big">Big key (Eve will give up)</option>
+      </select></div>
+  </div>
+  <div class="btns">
+    <button class="btn" id="asend" onclick="abeSend()">Send the secret &#128140;</button>
+    <button class="btn ghost" id="aeve" onclick="abeEve()" disabled>Let Eve try to crack it</button>
+  </div>
+
+  <div class="stage">
+    <div class="track"><div class="env" id="env"><span class="envico">&#9993;&#65039;</span><span class="lock">&#128274;</span></div></div>
+    <div class="cast">
+      <!-- To use cartoon pictures: replace the emoji inside .face with <img src="img/alice.png"> -->
+      <div class="char"><div class="face" id="fa">&#128105;</div><b>Alice</b><div class="bubble" id="abA">Ready to send a secret!</div></div>
+      <div class="char"><div class="face" id="fe">&#128373;&#65039;</div><b>Eve</b><div class="bubble" id="abE">Lurking. Very professionally.</div></div>
+      <div class="char"><div class="face" id="fb">&#128104;</div><b>Bob</b><div class="bubble" id="abB">Waiting by the mailbox...</div></div>
+    </div>
+  </div>
+  <div class="out" id="alog"></div>
+</div></section>
+
 </div>
+<button class="mute" id="mute" onclick="toggleMute()" title="Sound on/off">&#128266;</button>
 <div class="toast" id="toast"></div>
 
 <script src="app.js"></script>
