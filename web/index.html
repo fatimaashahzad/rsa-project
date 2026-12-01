@@ -1,140 +1,474 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RSA Lab</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RSA Lab</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <div id="intro">
-  <div class="intro-stage"><div class="intro-title">RSA Lab</div></div>
-  <div class="valance"></div>
-  <div class="curtain cl"></div><div class="curtain cr"></div>
-  <button class="btn" id="introBtn" onclick="openCurtains()">Open the curtains &#127917;</button>
+
+    <div class="intro-stage">
+        <div class="intro-title">RSA Lab</div>
+    </div>
+
+    <div class="valance"></div>
+
+    <div class="curtain cl">
+        <img src="./images/l.png" alt="Cartoon pointing toward the curtain button" class="curtain-side-cartoon left-cartoon">
+    </div>
+    <div class="curtain cr">
+        <img src="./images/l.png" alt="Cartoon pointing toward the curtain button" class="curtain-side-cartoon right-cartoon">
+    </div>
+
+    <img src="./images/shin.png"
+         alt="Shin Chan"
+         class="curtain-cartoon">
+
+    <button class="btn" id="introBtn" onclick="openCurtains()">
+        Open the curtains 🎭
+    </button>
+
+    <button class="enter-lab-btn" id="enterLabBtn" onclick="enterLab()">
+        ✨ ENTER RSA LAB ✨
+    </button>
+
+    
+
 </div>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<!-- BACKGROUND DECORATION -->
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<!-- FLOATING LAB DECORATIONS -->
+<div class="lab-floats" aria-hidden="true">
+    <span class="float-item f1">🔐</span>
+    <span class="float-item f2">✨</span>
+    <span class="float-item f3">➗</span>
+    <span class="float-item f4">🔑</span>
+    <span class="float-item f5">🧪</span>
+    <span class="float-item f6">⭐</span>
+    <span class="float-item f7">π</span>
+    <span class="float-item f8">💜</span>
+</div>
+
+<!-- MAIN RSA APPLICATION -->
 <div class="wrap">
-<header>
-  <h1>RSA Lab</h1>
+<header class="main-header">
+    <img src="./images/k1.png" alt="Key" class="title-image">
+
+    <h1 class="main-title">RSA Lab</h1>
+
+    <img src="./images/k.png" alt="Lock" class="title-image">
 </header>
-<nav id="tabs">
-  <button data-t="keys" class="on">&#128273; Keys</button>
-  <button data-t="enc">&#128274; Encrypt</button>
-  <button data-t="dec">&#128275; Decrypt</button>
-  <button data-t="brk">&#9889; Break a Key</button>
-  <button data-t="walk">&#127916; Walkthrough</button>
-  <button data-t="abe">&#128140; Alice &amp; Bob</button>
-</nav>
+    <nav id="tabs">
+        <button data-t="keys" class="on">&#128273; Keys</button>
+        <button data-t="enc">&#128274; Encrypt</button>
+        <button data-t="dec">&#128275; Decrypt</button>
+        <button data-t="brk">&#9889; Break a Key</button>
+        <button data-t="walk">&#127916; Walkthrough</button>
+        <button data-t="abe">&#128140; Alice &amp; Bob</button>
+    </nav>
 
-<section id="keys" class="on"><div class="card">
-  <h2>Generate keys</h2>
-  <p class="hint">Pick two different primes p and q, and an exponent e that shares no factor with (p-1)(q-1).</p>
-  <div class="grid">
-    <div><label>p (prime)</label><input id="kp" value="43"></div>
-    <div><label>q (prime)</label><input id="kq" value="59"></div>
-    <div><label>e (public exponent)</label><input id="ke" value="13"></div>
-  </div>
-  <div class="btns">
-    <button class="btn" onclick="genKeys()">Generate keys</button>
-    <button class="btn ghost" onclick="preset(61,53,17)">Example: 61, 53, 17</button>
-    <button class="btn ghost" onclick="preset(43,59,13)">Example: 43, 59, 13</button>
-  </div>
-  <div class="out" id="keysOut"></div>
-</div></section>
+    <!-- KEYS -->
+    <section id="keys" class="on">
+        <div class="card">
+            <h2>Generate keys</h2>
+            <p class="hint">
+                Pick two different primes p and q, and an exponent e
+                that shares no factor with (p-1)(q-1).
+            </p>
 
-<section id="enc"><div class="card">
-  <h2>Encrypt a message</h2>
-  <p class="hint">Letters only. A=00 ... Z=25. Keys from the Keys tab are filled in automatically.</p>
-  <label>Message</label><textarea id="etext">Stop!</textarea>
-  <div class="grid" style="margin-top:12px">
-    <div><label>n (public)</label><input id="en" value="2537"></div>
-    <div><label>e (public)</label><input id="ee" value="13"></div>
-  </div>
-  <div class="btns"><button class="btn" onclick="doEnc()">Encrypt</button></div>
-  <div class="out" id="encOut"></div>
-</div></section>
+            <div class="grid">
+                <div>
+                    <label>p (prime)</label>
+                    <input id="kp" value="43">
+                </div>
+                <div>
+                    <label>q (prime)</label>
+                    <input id="kq" value="59">
+                </div>
+                <div>
+                    <label>e (public exponent)</label>
+                    <input id="ke" value="13">
+                </div>
+            </div>
 
-<section id="dec"><div class="card">
-  <h2>Decrypt a message</h2>
-  <p class="hint">Paste ciphertext blocks separated by spaces.</p>
-  <label>Ciphertext blocks</label><textarea id="dtext">0981 0461</textarea>
-  <div class="grid" style="margin-top:12px">
-    <div><label>n (public)</label><input id="dn" value="2537"></div>
-    <div><label>d (private)</label><input id="dd" value="937"></div>
-  </div>
-  <div class="btns"><button class="btn" onclick="doDec()">Decrypt</button></div>
-  <div class="out" id="decOut"></div>
-</div></section>
+            <div class="btns">
+                <button class="btn" onclick="genKeys()">Generate keys</button>
+                <button class="btn ghost" onclick="preset(61,53,17)">
+                    Example: 61, 53, 17
+                </button>
+                <button class="btn ghost" onclick="preset(43,59,13)">
+                    Example: 43, 59, 13
+                </button>
+            </div>
 
-<section id="brk"><div class="card">
-  <h2>Break a toy key</h2>
-  <p class="hint">Factor n by trial division, rebuild the private key and read the secret. This only works because n is small.</p>
-  <div class="grid">
-    <div><label>n</label><input id="bn" value="1000036000099"></div>
-    <div><label>e</label><input id="be" value="65537"></div>
-  </div>
-  <label>Ciphertext (optional)</label>
-  <textarea id="bc">0614157364221 0502078796304 0031583460315</textarea>
-  <div class="btns"><button class="btn" onclick="doBreak()">Break it</button></div>
-  <div class="out" id="brkOut"></div>
-</div></section>
+            <div class="out" id="keysOut"></div>
+        </div>
+    </section>
 
-<section id="walk"><div class="card">
-  <h2>Step-by-step walkthrough</h2>
-  <p class="hint">Watch RSA happen, one step at a time, using your own C++ functions.</p>
-  <div class="grid">
-    <div><label>p</label><input id="wp" value="43"></div>
-    <div><label>q</label><input id="wq" value="59"></div>
-    <div><label>e</label><input id="we" value="13"></div>
-    <div><label>Message</label><input id="wm" value="Stop" style="font-family:inherit"></div>
-  </div>
-  <div class="btns"><button class="btn" onclick="buildWalk()">Start walkthrough</button></div>
-  <div id="walkArea" style="display:none">
-    <div class="stars" id="wstars"></div>
-    <div class="dots" id="wdots"></div>
-    <div class="stepbox" id="wstep"></div>
-    <div class="btns">
-      <button class="btn ghost" id="wprev" onclick="goStep(-1)">&#8592; Back</button>
-      <button class="btn" id="wnext" onclick="goStep(1)">Next &#8594;</button>
-      <button class="btn ghost" id="wplay" onclick="togglePlay()">&#9654; Auto-play</button>
+    <!-- ENCRYPT -->
+    <section id="enc">
+        <div class="card">
+            <h2>Encrypt a message</h2>
+            <p class="hint">
+                Letters only. A=00 ... Z=25.
+                Keys from the Keys tab are filled in automatically.
+            </p>
+
+            <label>Message</label>
+            <textarea id="etext">Stop!</textarea>
+
+            <div class="grid" style="margin-top:12px">
+                <div>
+                    <label>n (public)</label>
+                    <input id="en" value="2537">
+                </div>
+                <div>
+                    <label>e (public)</label>
+                    <input id="ee" value="13">
+                </div>
+            </div>
+
+            <div class="btns">
+                <button class="btn" onclick="doEnc()">Encrypt</button>
+            </div>
+
+            <div class="out" id="encOut"></div>
+        </div>
+    </section>
+
+    <!-- DECRYPT -->
+    <section id="dec">
+        <div class="card">
+            <h2>Decrypt a message</h2>
+            <p class="hint">Paste ciphertext blocks separated by spaces.</p>
+
+            <label>Ciphertext blocks</label>
+            <textarea id="dtext">0981 0461</textarea>
+
+            <div class="grid" style="margin-top:12px">
+                <div>
+                    <label>n (public)</label>
+                    <input id="dn" value="2537">
+                </div>
+                <div>
+                    <label>d (private)</label>
+                    <input id="dd" value="937">
+                </div>
+            </div>
+
+            <div class="btns">
+                <button class="btn" onclick="doDec()">Decrypt</button>
+            </div>
+
+            <div class="out" id="decOut"></div>
+        </div>
+    </section>
+
+    <!-- BREAK KEY -->
+    <section id="brk">
+        <div class="card">
+            <h2>Break a toy key</h2>
+            <p class="hint">
+                Factor n by trial division, rebuild the private key
+                and read the secret. This only works because n is small.
+            </p>
+
+            <div class="grid">
+                <div>
+                    <label>n</label>
+                    <input id="bn" value="1000036000099">
+                </div>
+                <div>
+                    <label>e</label>
+                    <input id="be" value="65537">
+                </div>
+            </div>
+
+            <label>Ciphertext (optional)</label>
+            <textarea id="bc">0614157364221 0502078796304 0031583460315</textarea>
+
+            <div class="btns">
+                <button class="btn" onclick="doBreak()">Break it</button>
+            </div>
+
+            <div class="out" id="brkOut"></div>
+        </div>
+    </section>
+
+    <!-- WALKTHROUGH -->
+    <section id="walk">
+        <div class="card">
+            <h2>Step-by-step walkthrough</h2>
+            <p class="hint">
+                Watch RSA happen, one step at a time,
+                using your own C++ functions.
+            </p>
+
+            <div class="grid">
+                <div>
+                    <label>p</label>
+                    <input id="wp" value="43">
+                </div>
+                <div>
+                    <label>q</label>
+                    <input id="wq" value="59">
+                </div>
+                <div>
+                    <label>e</label>
+                    <input id="we" value="13">
+                </div>
+                <div>
+                    <label>Message</label>
+                    <input id="wm" value="Stop" style="font-family:inherit">
+                </div>
+            </div>
+
+            <div class="btns">
+                <button class="btn" onclick="buildWalk()">Start walkthrough</button>
+            </div>
+
+            <div id="walkArea" style="display:none">
+                <div class="stars" id="wstars"></div>
+                <div class="dots" id="wdots"></div>
+                <div class="stepbox" id="wstep"></div>
+
+                <div class="btns">
+                    <button class="btn ghost" id="wprev" onclick="goStep(-1)">
+                        &#8592; Back
+                    </button>
+                    <button class="btn" id="wnext" onclick="goStep(1)">
+                        Next &#8594;
+                    </button>
+                    <button class="btn ghost" id="wplay" onclick="togglePlay()">
+                        &#9654; Auto-play
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALICE AND BOB -->
+    <section id="abe">
+        <div class="card">
+            <h2>Alice, Bob &amp; Eve</h2>
+            <p class="hint">
+                Alice sends a secret to Bob. Eve is spying on the wire.
+                Watch what she can (and can't) see.
+            </p>
+
+            <label>Alice's message</label>
+            <textarea id="amsg">Meet me at the canteen at five and bring samosas</textarea>
+
+            <div class="grid" style="margin-top:12px">
+                <div>
+                    <label>Bob's key size</label>
+                    <select id="asize">
+                        <option value="tiny">Tiny key (Eve can crack it)</option>
+                        <option value="big">Big key (Eve will give up)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="btns">
+                <button class="btn" id="asend" onclick="abeSend()">
+                    Send the secret &#128140;
+                </button>
+                <button class="btn ghost" id="aeve" onclick="abeEve()" disabled>
+                    Let Eve try to crack it
+                </button>
+            </div>
+
+            <div class="stage">
+                <div class="track">
+                    <div class="env" id="env">
+                        <span class="envico">&#9993;&#65039;</span>
+                        <span class="lock">&#128274;</span>
+                    </div>
+                </div>
+
+                <div class="cast">
+                    <div class="char">
+                        <div class="face" id="fa">&#128105;</div>
+                        <b>Alice</b>
+                        <div class="bubble" id="abA">Ready to send a secret!</div>
+                    </div>
+
+                    <div class="char">
+                        <div class="face" id="fe">&#128373;&#65039;</div>
+                        <b>Eve</b>
+                        <div class="bubble" id="abE">Lurking. Very professionally.</div>
+                    </div>
+
+                    <div class="char">
+                        <div class="face" id="fb">&#128104;</div>
+                        <b>Bob</b>
+                        <div class="bubble" id="abB">Waiting by the mailbox...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="out" id="alog"></div>
+        </div>
+    </section>
+<!-- FINISH PROJECT -->
+<div class="finish-area">
+    <p>You've explored the world of RSA. Ready for the final scene?</p>
+
+    <button class="btn finish-btn" onclick="startEnding()">
+        🎬 Finish Project
+    </button>
+</div>
+</div>
+<!-- LITTLE LAB MASCOT -->
+<div class="lab-mascot">
+    <div class="mascot-face">🧑‍🔬</div>
+    <div class="mascot-message">
+        <b>Lab Assistant!</b>
+        <span>Ready to experiment with RSA? ✨</span>
     </div>
-  </div>
-</div></section>
+</div>
+<!-- SOUND BUTTON AND NOTIFICATIONS -->
+<button class="mute" id="mute"
+        onclick="toggleMute()"
+        title="Sound on/off">
+    &#128266;
+</button>
 
-<section id="abe"><div class="card">
-  <h2>Alice, Bob &amp; Eve</h2>
-  <p class="hint">Alice sends a secret to Bob. Eve is spying on the wire. Watch what she can (and can't) see.</p>
-  <label>Alice's message</label>
-  <textarea id="amsg">Meet me at the canteen at five and bring samosas</textarea>
-  <div class="grid" style="margin-top:12px">
-    <div><label>Bob's key size</label>
-      <select id="asize">
-        <option value="tiny">Tiny key (Eve can crack it)</option>
-        <option value="big">Big key (Eve will give up)</option>
-      </select></div>
-  </div>
-  <div class="btns">
-    <button class="btn" id="asend" onclick="abeSend()">Send the secret &#128140;</button>
-    <button class="btn ghost" id="aeve" onclick="abeEve()" disabled>Let Eve try to crack it</button>
-  </div>
+<div class="toast" id="toast"></div>
+<!-- ERROR POPUP -->
+<div class="error-overlay" id="errorPopup">
+    <div class="error-box">
 
-  <div class="stage">
-    <div class="track"><div class="env" id="env"><span class="envico">&#9993;&#65039;</span><span class="lock">&#128274;</span></div></div>
-    <div class="cast">
-      <!-- To use cartoon pictures: replace the emoji inside .face with <img src="img/alice.png"> -->
-      <div class="char"><div class="face" id="fa">&#128105;</div><b>Alice</b><div class="bubble" id="abA">Ready to send a secret!</div></div>
-      <div class="char"><div class="face" id="fe">&#128373;&#65039;</div><b>Eve</b><div class="bubble" id="abE">Lurking. Very professionally.</div></div>
-      <div class="char"><div class="face" id="fb">&#128104;</div><b>Bob</b><div class="bubble" id="abB">Waiting by the mailbox...</div></div>
+        <img src="./images/o.png" class="error-shin left" alt="Shin Chan">
+
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <h2>OOPS! SOMETHING WENT WRONG!</h2>
+            <p id="errorMessage">Please check your input.</p>
+            <button class="btn error-btn" onclick="closeErrorPopup()">
+                Got it!
+            </button>
+        </div>
+
+        <img src="./images/o.png" class="error-shin right" alt="Shin Chan">
+
     </div>
-  </div>
-  <div class="out" id="alog"></div>
-</div></section>
+</div>
+<!-- SUCCESS POPUP -->
+<div class="success-overlay" id="successPopup">
+    <div class="success-box">
+
+        <img src="./images/lo.png"
+             class="success-shin left"
+             alt="Shin Chan">
+
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2 id="successTitle">SUCCESS!</h2>
+            <p id="successMessage">Everything worked perfectly!</p>
+
+            <button class="btn success-btn"
+                    onclick="closeSuccessPopup()">
+                Awesome!
+            </button>
+        </div>
+
+        <img src="./images/lo.png"
+             class="success-shin right"
+             alt="Shin Chan">
+
+    </div>
+</div>
+<!-- ===== GRAND FINALE ===== -->
+
+<div class="ending-screen" id="endingScreen">
+
+    <div class="ending-stars">
+        <span>✨</span>
+        <span>⭐</span>
+        <span>💫</span>
+        <span>✨</span>
+        <span>⭐</span>
+        <span>💜</span>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="ending-intro" id="endingIntro">
+        <p>EVERY SECRET HAS A STORY...</p>
+
+        <div class="ending-countdown" id="endingCountdown">
+            3
+        </div>
+
+        <p class="ending-small">And every story deserves a grand ending.</p>
+    </div>
+
+    <!-- MAIN FINALE -->
+    <div class="ending-finale" id="endingFinale">
+
+        <div class="ending-lock" id="endingLock">
+            🔐
+        </div>
+
+        <p class="ending-label">MISSION ACCOMPLISHED</p>
+
+        <h1>RSA LAB</h1>
+
+        <h2>THE END... OR IS IT? ✨</h2>
+
+        <p class="ending-description">
+            From plaintext to ciphertext,
+            from public keys to private keys,
+            we unlocked the magic of RSA!
+        </p>
+
+        <div class="ending-divider"></div>
+
+        <h2>PROJECT COMPLETED!</h2>
+
+       
+
+    </div>
+
+    <!-- EMOTIONAL SHIN CHAN SCENE -->
+    <div class="ending-emotional" id="endingEmotional">
+
+        <img src="./images/emo.png"
+             alt="Emotional Shin Chan"
+             class="ending-emo">
+
+        <p class="ending-label">WAIT... ONE LAST THING 🥺</p>
+
+        <h2>PLEASE GIVE US FULL MARKS!</h2>
+
+        <p class="ending-plea">
+            We put our time, effort, creativity,
+            and a whole lot of hard work into this project.
+        </p>
+\
+
+        <p class="ending-love">
+            Team Fatima & Meerab♡
+        </p>
+
+        <button class="btn replay-btn" onclick="replayProject()">
+            ↻ Replay the Experience
+        </button>
+
+    </div>
 
 </div>
-<button class="mute" id="mute" onclick="toggleMute()" title="Sound on/off">&#128266;</button>
-<div class="toast" id="toast"></div>
-
 <script src="app.js"></script>
+
+
 </body>
 </html>
